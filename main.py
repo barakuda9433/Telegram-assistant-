@@ -1,4 +1,4 @@
-from database import init_db
+from database import init_db, add_transaction
 import os
 import asyncio
 from aiohttp import web
