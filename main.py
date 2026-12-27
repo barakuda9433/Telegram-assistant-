@@ -87,7 +87,9 @@ async def health(request):
 async def main():
     if not TELEGRAM_TOKEN:
         raise RuntimeError("Missing TELEGRAM_BOT_TOKEN")
-
+    
+    init_db()
+    
     app = Application.builder().token(TELEGRAM_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("id", start))
