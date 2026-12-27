@@ -56,6 +56,46 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
 
+async def process_transaction(update: Update, text: str):
+    parts = text.strip().split(maxsplit=2)
+
+    if len(parts) < 3:
+        await update.message.reply_text(
+            "Формат: расход 500 продукты\n"
+            "Или: доход 30000 зарплата"
+        )
+        return
+
+    category = parts[0].lower()
+
+    if category not in ("расход", "доход"):
+        return
+
+    try:
+        amount = float(parts[1].replace(",", "."))
+    except ValueError:
+        await update.message.reply_text(
+            "Не понял сумму. Пример: расход 500 продукты"
+        )
+        return
+
+    if amount <= 0:
+        await update.message.reply_text("Сумма должна быть больше нуля.")
+        return
+
+    description = parts[2]
+
+    add_transaction(
+        update.effective_user.id,
+        category,
+        amount,
+        description
+    )
+
+    await update.message.reply_text(
+        f"Записал: {category} {amount:g} ₽ — {description}"
+    )
+
 async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not await authorized(update):
         return
