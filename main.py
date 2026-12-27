@@ -1,4 +1,4 @@
-
+from database import init_db
 import os
 import asyncio
 from aiohttp import web
